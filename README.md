@@ -7,7 +7,7 @@ into tracks. You can raise the noise, drop detections or add clutter and watch i
 **Simulated radar, recorded flight paths.** No real radar data is used, and the radar settings
 are illustrative.
 
-![The console tracking ten flights with 40% missed detections and false detections added](docs/screenshot.jpg)
+![The console tracking ten flights with 2x noise, 30% missed detections and false detections](docs/screenshot.jpg)
 
 ## Run it
 
