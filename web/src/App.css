@@ -53,6 +53,11 @@ header p { margin: 0; }
 .tracks .confirmed .state { color: var(--track); }
 .tracks .coasting .state { color: var(--warn); }
 .track-list { min-height: 124px; }
+.error-plot { margin: 12px 0 0; }
+.error-plot svg { display: block; width: 100%; margin-top: 4px; }
+.error-plot .axis { stroke: var(--line); }
+.error-plot text { fill: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nums; }
+.error-plot polyline { fill: none; stroke: var(--track); stroke-width: 1.5; }
 .average { margin: 12px 0 0; }
 
 .controls { display: grid; grid-template-columns: 1.4fr 1.2fr 0.8fr; gap: 32px; margin-top: 20px; }

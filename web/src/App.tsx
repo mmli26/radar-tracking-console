@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import { Controls } from "./components/Controls";
 import type { Layers } from "./components/layers";
+import { ErrorPlot } from "./components/ErrorPlot";
 import { Scope } from "./components/Scope";
 import { TrackTable } from "./components/TrackTable";
 import { ZoomView } from "./components/ZoomView";
 import type { Metrics } from "./protocol";
 import type { ConsoleState } from "./reducer";
+import { followedTrack } from "./scopeGeometry";
 import { useConsole } from "./useConsole";
 
 const SOURCE_LABEL = {
@@ -19,6 +21,7 @@ export default function App() {
   const [layers, setLayers] = useState<Layers>({ raw: true, tracks: true, reference: true });
   const { run, frames, link } = state;
   const latest = frames.at(-1);
+  const followed = followedTrack(latest?.tracks ?? [], state.selectedId);
 
   return (
     <main className={link === "stale" ? "stale" : undefined}>
@@ -46,6 +49,7 @@ export default function App() {
             selectedId={state.selectedId}
             onSelect={select}
           />
+          <ErrorPlot frames={frames} trackId={followed?.id ?? null} />
           {latest && <AverageError metrics={latest.metrics} />}
         </div>
       </div>
