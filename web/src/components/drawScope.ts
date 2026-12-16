@@ -4,6 +4,8 @@ import type { Layers } from "./layers";
 
 export const SIZE = 680; // drawing units; CSS scales the canvas to fit the page
 export const MAX_RANGE_M = 60_000;
+export const ZOOM_SIZE = 300;
+export const ZOOM_HALF_WIDTH_M = 3000;
 
 const RING_M = 10_000;
 const DETECTION_SCANS = 5;
@@ -22,7 +24,10 @@ const STATUS: Record<TrackStatus, { color: string; dash: number[] }> = {
   coasting: { color: "#f2b04a", dash: [7, 4] },
 };
 
-const at = (p: Point) => toPixel(p, SIZE, MAX_RANGE_M);
+/** Converts a position to a pixel in one particular view. */
+type Project = (p: Point) => ReturnType<typeof toPixel>;
+
+const onScope: Project = (p) => toPixel(p, SIZE, MAX_RANGE_M);
 
 export function drawScope(
   ctx: CanvasRenderingContext2D,
@@ -33,9 +38,37 @@ export function drawScope(
   ctx.clearRect(0, 0, SIZE, SIZE);
   ctx.font = FONT;
   drawGrid(ctx);
-  if (layers.reference) drawReference(ctx, frames);
-  if (layers.raw) drawDetections(ctx, frames);
-  if (layers.tracks) drawTracks(ctx, frames, selectedId);
+  if (layers.reference) drawReference(ctx, onScope, frames);
+  if (layers.raw) drawDetections(ctx, onScope, frames, 2.5);
+  if (layers.tracks) drawTracks(ctx, onScope, frames, selectedId, SIZE);
+}
+
+export function drawZoom(
+  ctx: CanvasRenderingContext2D,
+  frames: Frame[],
+  center: Point | null,
+  layers: Layers,
+) {
+  ctx.fillStyle = COLOR.disc;
+  ctx.fillRect(0, 0, ZOOM_SIZE, ZOOM_SIZE);
+  if (!center) return;
+  ctx.font = FONT;
+  const at: Project = (p) => toPixel(p, ZOOM_SIZE, ZOOM_HALF_WIDTH_M, center);
+  drawKilometreLines(ctx);
+  if (layers.reference) drawReference(ctx, at, frames);
+  if (layers.raw) drawDetections(ctx, at, frames, 4);
+  if (layers.tracks) drawTracks(ctx, at, frames, null, ZOOM_SIZE);
+}
+
+function drawKilometreLines(ctx: CanvasRenderingContext2D) {
+  const step = (ZOOM_SIZE / 2 / ZOOM_HALF_WIDTH_M) * 1000;
+  ctx.setLineDash([]);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = COLOR.grid;
+  for (let p = step; p < ZOOM_SIZE; p += step) {
+    line(ctx, { px: p, py: 0 }, { px: p, py: ZOOM_SIZE });
+    line(ctx, { px: 0, py: p }, { px: ZOOM_SIZE, py: p });
+  }
 }
 
 function drawGrid(ctx: CanvasRenderingContext2D) {
@@ -50,7 +83,7 @@ function drawGrid(ctx: CanvasRenderingContext2D) {
   ctx.strokeStyle = COLOR.grid;
   ctx.fillStyle = COLOR.gridText;
   for (let range = RING_M; range <= MAX_RANGE_M; range += RING_M) {
-    const radius = at({ x: range, y: 0 }).px - c;
+    const radius = onScope({ x: range, y: 0 }).px - c;
     ctx.beginPath();
     ctx.arc(c, c, radius - 0.5, 0, 2 * Math.PI);
     ctx.stroke();
@@ -69,7 +102,7 @@ function drawGrid(ctx: CanvasRenderingContext2D) {
   ctx.textAlign = "left";
 }
 
-function drawReference(ctx: CanvasRenderingContext2D, frames: Frame[]) {
+function drawReference(ctx: CanvasRenderingContext2D, at: Project, frames: Frame[]) {
   ctx.setLineDash([]);
   ctx.lineWidth = 1;
   ctx.strokeStyle = COLOR.reference;
@@ -81,7 +114,12 @@ function drawReference(ctx: CanvasRenderingContext2D, frames: Frame[]) {
   }
 }
 
-function drawDetections(ctx: CanvasRenderingContext2D, frames: Frame[]) {
+function drawDetections(
+  ctx: CanvasRenderingContext2D,
+  at: Project,
+  frames: Frame[],
+  radius: number,
+) {
   const recent = frames.slice(-DETECTION_SCANS);
   ctx.fillStyle = COLOR.detection;
   recent.forEach((frame, i) => {
@@ -89,14 +127,20 @@ function drawDetections(ctx: CanvasRenderingContext2D, frames: Frame[]) {
     for (const detection of frame.detections) {
       const { px, py } = at(detection);
       ctx.beginPath();
-      ctx.arc(px, py, 2.5, 0, 2 * Math.PI);
+      ctx.arc(px, py, radius, 0, 2 * Math.PI);
       ctx.fill();
     }
   });
   ctx.globalAlpha = 1;
 }
 
-function drawTracks(ctx: CanvasRenderingContext2D, frames: Frame[], selectedId: number | null) {
+function drawTracks(
+  ctx: CanvasRenderingContext2D,
+  at: Project,
+  frames: Frame[],
+  selectedId: number | null,
+  width: number,
+) {
   for (const track of frames.at(-1)?.tracks ?? []) {
     const selected = track.id === selectedId;
     ctx.lineWidth = selected ? 2.5 : 1.5;
@@ -117,7 +161,7 @@ function drawTracks(ctx: CanvasRenderingContext2D, frames: Frame[], selectedId: 
     }
     ctx.fillStyle = selected ? COLOR.selected : STATUS[track.status].color;
     const label = `${trackName(track.id)} ${track.status}`;
-    const fits = px + 16 + ctx.measureText(label).width < SIZE;
+    const fits = px + 16 + ctx.measureText(label).width < width;
     ctx.textAlign = fits ? "left" : "right";
     ctx.fillText(label, fits ? px + 16 : px - 16, py - 8);
     ctx.textAlign = "left";
@@ -131,7 +175,7 @@ function setStatus(ctx: CanvasRenderingContext2D, status: TrackStatus) {
   ctx.setLineDash(STATUS[status].dash);
 }
 
-type Pixel = ReturnType<typeof toPixel>;
+type Pixel = ReturnType<Project>;
 
 function line(ctx: CanvasRenderingContext2D, from: Pixel, to: Pixel) {
   ctx.beginPath();

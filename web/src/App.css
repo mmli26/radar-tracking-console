@@ -36,7 +36,10 @@ header p { margin: 0; }
   max-width: calc(100vh - 110px);
   cursor: crosshair;
 }
-.stale .scope { opacity: 0.35; }
+.zoom { margin: 0 0 24px; }
+.zoom canvas { display: block; width: 100%; }
+.zoom figcaption { margin-top: 6px; color: var(--quiet); font-size: 13px; }
+.stale canvas { opacity: 0.35; }
 
 fieldset { border: 0; border-top: 1px solid var(--line); margin: 0 0 20px; padding: 12px 0 0; }
 legend { padding: 0 10px 0 0; font-weight: 600; }

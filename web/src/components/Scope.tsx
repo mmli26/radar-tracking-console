@@ -1,8 +1,9 @@
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useCallback, type MouseEvent } from "react";
 import type { Frame } from "../protocol";
 import { trackAt } from "../scopeGeometry";
 import { drawScope, MAX_RANGE_M, SIZE } from "./drawScope";
 import type { Layers } from "./layers";
+import { DENSITY, useCanvas } from "./useCanvas";
 
 interface Props {
   frames: Frame[];
@@ -11,18 +12,13 @@ interface Props {
   onSelect(id: number | null): void;
 }
 
-// Draw at no less than double size, so text stays sharp on dense screens.
-const DENSITY = Math.max(2, window.devicePixelRatio || 1);
-
 export function Scope({ frames, selectedId, layers, onSelect }: Props) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const ctx = canvas.current?.getContext("2d");
-    if (!ctx) return;
-    ctx.setTransform(DENSITY, 0, 0, DENSITY, 0, 0);
-    drawScope(ctx, frames, selectedId, layers);
-  }, [frames, selectedId, layers]);
+  const canvas = useCanvas(
+    useCallback(
+      (ctx: CanvasRenderingContext2D) => drawScope(ctx, frames, selectedId, layers),
+      [frames, selectedId, layers],
+    ),
+  );
 
   const tracks = layers.tracks ? (frames.at(-1)?.tracks ?? []) : [];
 

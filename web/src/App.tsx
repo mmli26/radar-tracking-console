@@ -3,6 +3,7 @@ import "./App.css";
 import { Controls } from "./components/Controls";
 import type { Layers } from "./components/layers";
 import { Scope } from "./components/Scope";
+import { ZoomView } from "./components/ZoomView";
 import type { ConsoleState } from "./reducer";
 import { useConsole } from "./useConsole";
 
@@ -35,7 +36,9 @@ export default function App() {
 
       <div className="panes">
         <Scope frames={frames} selectedId={state.selectedId} layers={layers} onSelect={select} />
-        {run ? (
+        <div>
+          <ZoomView frames={frames} selectedId={state.selectedId} layers={layers} />
+          {run ? (
           <Controls
             run={run}
             disabled={link !== "live"}
@@ -46,6 +49,7 @@ export default function App() {
         ) : (
           <p className="hint">Waiting for the radar server on port 8000.</p>
         )}
+        </div>
       </div>
     </main>
   );
