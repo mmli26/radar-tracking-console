@@ -74,9 +74,9 @@ Track error covers confirmed tracks with a fresh detection. While coasting, erro
 .venv/bin/python backend/scripts/run_results.py
 ```
 
-**What tuning taught me.** The filter first assumed nearly straight flight. That was smoothest
+**What tuning showed.** The filter first assumed nearly straight flight. That was smoothest
 on straight paths, but real airliners turn at around 5 m/s², and it lost about 10 tracks per run
-in the busy scenario. Allowing for harder maneuvers cut that to 0.3. I chose the value on other
+in the busy scenario. Allowing for harder maneuvers cut that to 0.3. The value was chosen on other
 hours of the day, not on the flights reported above.
 
 ## Limitations
