@@ -3,7 +3,9 @@ import "./App.css";
 import { Controls } from "./components/Controls";
 import type { Layers } from "./components/layers";
 import { Scope } from "./components/Scope";
+import { TrackTable } from "./components/TrackTable";
 import { ZoomView } from "./components/ZoomView";
+import type { Metrics } from "./protocol";
 import type { ConsoleState } from "./reducer";
 import { useConsole } from "./useConsole";
 
@@ -16,6 +18,7 @@ export default function App() {
   const { state, send, select } = useConsole();
   const [layers, setLayers] = useState<Layers>({ raw: true, tracks: true, reference: true });
   const { run, frames, link } = state;
+  const latest = frames.at(-1);
 
   return (
     <main className={link === "stale" ? "stale" : undefined}>
@@ -36,21 +39,27 @@ export default function App() {
 
       <div className="panes">
         <Scope frames={frames} selectedId={state.selectedId} layers={layers} onSelect={select} />
-        <div>
+        <div className="side">
           <ZoomView frames={frames} selectedId={state.selectedId} layers={layers} />
-          {run ? (
-          <Controls
-            run={run}
-            disabled={link !== "live"}
-            onSend={send}
-            layers={layers}
-            onLayers={setLayers}
+          <TrackTable
+            tracks={latest?.tracks ?? []}
+            selectedId={state.selectedId}
+            onSelect={select}
           />
-        ) : (
-          <p className="hint">Waiting for the radar server on port 8000.</p>
-        )}
+          {latest && <AverageError metrics={latest.metrics} />}
         </div>
       </div>
+      {run ? (
+        <Controls
+          run={run}
+          disabled={link !== "live"}
+          onSend={send}
+          layers={layers}
+          onLayers={setLayers}
+        />
+      ) : (
+        <p className="hint">Waiting for the radar server on port 8000.</p>
+      )}
     </main>
   );
 }
@@ -62,6 +71,17 @@ function statusText({ link, run, frames }: ConsoleState): string {
   const scan = frames.at(-1);
   const state = run?.paused ? "Paused" : "Connected";
   return scan ? `${state}, scan ${scan.scan} (${scan.t} s)` : state;
+}
+
+function AverageError({ metrics }: { metrics: Metrics }) {
+  const { trackRmseM, rawRmseM } = metrics;
+  if (trackRmseM === null || rawRmseM === null) return null;
+  return (
+    <p className="average">
+      Average error this run: tracks {Math.round(trackRmseM)} m, raw detections{" "}
+      {Math.round(rawRmseM)} m
+    </p>
+  );
 }
 
 function StaleWarning({ since }: { since: number }) {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ClientMessage, RunInfo } from "../protocol";
+import type { ClientMessage, RunInfo, Settings } from "../protocol";
 import type { Layers } from "./layers";
 
 // Noise at 1x. These match the server's defaults.
@@ -12,6 +12,12 @@ const LAYER_LABELS: [keyof Layers, string][] = [
   ["reference", "True path"],
 ];
 
+const SCENARIO_LABELS: Record<string, string> = {
+  straight: "One aircraft, straight",
+  crossing: "Two aircraft, crossing",
+  turning: "One aircraft, turning",
+};
+
 interface Props {
   run: RunInfo;
   disabled: boolean;
@@ -23,38 +29,70 @@ interface Props {
 export function Controls({ run, disabled, onSend, layers, onLayers }: Props) {
   const { settings } = run;
 
-  function setNoise(scale: number) {
-    onSend({
-      type: "settings",
-      ...settings,
-      rangeSigmaM: round(BASE_RANGE_SIGMA_M * scale),
-      bearingSigmaDeg: round(BASE_BEARING_SIGMA_DEG * scale),
-    });
-  }
+  const change = (part: Partial<Settings>) => onSend({ type: "settings", ...settings, ...part });
 
   return (
     <section className="controls" aria-label="Controls">
       <fieldset>
         <legend>Radar faults</legend>
-        {/* The key resets the slider to the server's value whenever the link comes or goes. */}
+        {/* The keys reset sliders to the server's values whenever the link comes or goes. */}
         <Slider
-          key={String(disabled)}
+          key={`noise ${disabled}`}
           label="Noise"
           value={round(settings.rangeSigmaM / BASE_RANGE_SIGMA_M)}
           max={5}
           step={0.5}
           unit="x"
           disabled={disabled}
-          onChange={setNoise}
+          onChange={(scale) =>
+            change({
+              rangeSigmaM: round(BASE_RANGE_SIGMA_M * scale),
+              bearingSigmaDeg: round(BASE_BEARING_SIGMA_DEG * scale),
+            })
+          }
+        />
+        <Slider
+          key={`missed ${disabled}`}
+          label="Missed detections"
+          value={round(100 * (1 - settings.detectionProbability))}
+          max={100}
+          step={5}
+          unit="%"
+          disabled={disabled}
+          onChange={(percent) => change({ detectionProbability: round(1 - percent / 100) })}
+        />
+        <Slider
+          key={`false ${disabled}`}
+          label="False detections"
+          value={settings.clutterPerScan}
+          max={20}
+          step={1}
+          unit=""
+          disabled={disabled}
+          onChange={(clutterPerScan) => change({ clutterPerScan })}
         />
         <p className="hint">
-          Now: {settings.rangeSigmaM} m in range, {settings.bearingSigmaDeg}° in bearing. Changes
-          apply on the next scan.
+          Noise now: {settings.rangeSigmaM} m in range, {settings.bearingSigmaDeg}° in bearing.
+          False detections are per scan. Changes apply on the next scan.
         </p>
       </fieldset>
 
       <fieldset>
         <legend>Run</legend>
+        <label className="scenario">
+          Scenario
+          <select
+            value={run.scenario}
+            disabled={disabled}
+            onChange={(e) => onSend({ type: "start", scenario: e.target.value, seed: run.seed })}
+          >
+            {run.scenarios.map((name) => (
+              <option key={name} value={name}>
+                {SCENARIO_LABELS[name] ?? name}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="row">
           <button
             disabled={disabled || run.ended}

@@ -1,8 +1,8 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
 import type { ConnectionOptions } from "./connection";
-import { frame, snapshot } from "./fixtures";
+import { frame, snapshot, track } from "./fixtures";
 
 const link = vi.hoisted(() => ({ options: null as ConnectionOptions | null }));
 vi.mock("./connection", () => ({
@@ -68,4 +68,23 @@ test("the tab keeps its session until another tab takes it", () => {
   expect(link.options!.url()).toBe(first);
   server((o) => o.onReplaced());
   expect(link.options!.url()).not.toBe(first);
+});
+
+test("selecting in the table moves the zoomed view", () => {
+  const tracks = [track({ id: 1 }), track({ id: 2 })];
+  server((o) => o.onMessage(snapshot({ frames: [frame(0, { tracks })] })));
+  expect(screen.getByText(/Following T01/)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "T02" }));
+  expect(screen.getByText(/Following T02/)).toBeVisible();
+});
+
+test("compares average track error with raw detections", () => {
+  server((o) => o.onMessage(snapshot({ frames: [frame(0)] })));
+  expect(screen.getByText("Average error this run: tracks 109 m, raw detections 166 m")).toBeVisible();
+});
+
+test("shows no average until there is one", () => {
+  const metrics = { ...frame(0).metrics, trackRmseM: null };
+  server((o) => o.onMessage(snapshot({ frames: [frame(0, { metrics })] })));
+  expect(screen.queryByText(/average error/i)).not.toBeInTheDocument();
 });

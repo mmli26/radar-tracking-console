@@ -66,3 +66,23 @@ test("pause is disabled once the run has ended", () => {
   expect(screen.getByRole("button", { name: "Pause" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Restart" })).toBeEnabled();
 });
+
+test("missed detections are sent as a detection probability", () => {
+  const { onSend } = setup();
+  const slider = screen.getByLabelText(/missed detections/i);
+  expect(slider).toHaveValue("10");
+  fireEvent.change(slider, { target: { value: "30" } });
+  expect(onSend.mock.calls[0][0]).toMatchObject({ detectionProbability: 0.7, rangeSigmaM: 50 });
+});
+
+test("false detections are sent as clutter per scan", () => {
+  const { onSend } = setup();
+  fireEvent.change(screen.getByLabelText(/false detections/i), { target: { value: "5" } });
+  expect(onSend.mock.calls[0][0]).toMatchObject({ type: "settings", clutterPerScan: 5 });
+});
+
+test("choosing a scenario starts it with the same seed", async () => {
+  const { onSend, user } = setup({ seed: 7 });
+  await user.selectOptions(screen.getByLabelText("Scenario"), "crossing");
+  expect(onSend).toHaveBeenCalledWith({ type: "start", scenario: "crossing", seed: 7 });
+});

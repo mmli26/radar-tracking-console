@@ -23,6 +23,8 @@ test.each([
   ["a text position", JSON.stringify(frame(0, { detections: [{ x: "1" as never, y: 2 }] }))],
   ["a null position", JSON.stringify(frame(0, { tracks: [track({ x: null as never })] }))],
   ["an unknown track status", JSON.stringify(frame(0, { tracks: [track({ status: "lost" as never })] }))],
+  ["a frame without metrics", JSON.stringify({ ...frame(0), metrics: undefined })],
+  ["a text metric", JSON.stringify(frame(0, { metrics: { ...frame(0).metrics, rawRmseM: "x" as never } }))],
   ["a snapshot holding a bad frame", JSON.stringify(snapshot({ frames: [{} as never] }))],
   ["a snapshot without settings", JSON.stringify({ ...snapshot(), settings: undefined })],
 ])("rejects %s", (_, raw) => {

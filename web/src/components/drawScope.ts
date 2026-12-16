@@ -153,12 +153,15 @@ function drawTracks(
 
     setStatus(ctx, track.status);
     const { px, py } = at(track);
-    ctx.strokeRect(px - 7, py - 7, 14, 14);
+    const half = track.status === "tentative" ? 4 : 7;
+    ctx.strokeRect(px - half, py - half, 2 * half, 2 * half);
     if (selected) {
       ctx.setLineDash([]);
       ctx.strokeStyle = COLOR.selected;
       ctx.strokeRect(px - 11, py - 11, 22, 22);
     }
+    // Clutter starts many tentative tracks; their small dotted box is enough.
+    if (track.status === "tentative" && !selected) continue;
     ctx.fillStyle = selected ? COLOR.selected : STATUS[track.status].color;
     const label = `${trackName(track.id)} ${track.status}`;
     const fits = px + 16 + ctx.measureText(label).width < width;

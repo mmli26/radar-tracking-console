@@ -16,6 +16,16 @@ export interface Track extends Point {
   errorM: number | null;
 }
 
+/** Averages over the run so far. Null means there is nothing to average yet. */
+export interface Metrics {
+  trackRmseM: number | null;
+  coastingRmseM: number | null;
+  rawRmseM: number | null;
+  trackedFraction: number | null;
+  falseConfirmedTracks: number;
+  idSwitches: number;
+}
+
 export interface Frame {
   type: "frame";
   scan: number;
@@ -23,6 +33,7 @@ export interface Frame {
   detections: Point[];
   tracks: Track[];
   reference: (Point & { id: string })[];
+  metrics: Metrics;
 }
 
 export interface Settings {
@@ -76,6 +87,7 @@ type Fields = Record<string, unknown>;
 
 const isObject = (v: unknown): v is Fields => typeof v === "object" && v !== null;
 const isNumber = (v: unknown): v is number => Number.isFinite(v);
+const isNumberOrNull = (v: unknown) => v === null || isNumber(v);
 const isString = (v: unknown): v is string => typeof v === "string";
 const isBoolean = (v: unknown): v is boolean => typeof v === "boolean";
 const isListOf = (v: unknown, check: (item: unknown) => boolean) =>
@@ -89,8 +101,17 @@ const isTrack = (v: unknown) =>
   isNumber(v.id) &&
   isNumber(v.vx) &&
   isNumber(v.vy) &&
-  (v.errorM === null || isNumber(v.errorM)) &&
+  isNumberOrNull(v.errorM) &&
   TRACK_STATUSES.some((status) => status === v.status);
+
+const isMetrics = (v: unknown) =>
+  isObject(v) &&
+  isNumberOrNull(v.trackRmseM) &&
+  isNumberOrNull(v.coastingRmseM) &&
+  isNumberOrNull(v.rawRmseM) &&
+  isNumberOrNull(v.trackedFraction) &&
+  isNumber(v.falseConfirmedTracks) &&
+  isNumber(v.idSwitches);
 
 const isFrame = (v: unknown) =>
   isObject(v) &&
@@ -99,7 +120,8 @@ const isFrame = (v: unknown) =>
   isNumber(v.t) &&
   isListOf(v.detections, isPoint) &&
   isListOf(v.tracks, isTrack) &&
-  isListOf(v.reference, (r) => isPoint(r) && isString((r as Fields).id));
+  isListOf(v.reference, (r) => isPoint(r) && isString((r as Fields).id)) &&
+  isMetrics(v.metrics);
 
 const isSettings = (v: unknown) =>
   isObject(v) &&

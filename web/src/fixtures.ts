@@ -12,6 +12,10 @@ export const frame = (scan: number, over: Partial<Frame> = {}): Frame => ({
   detections: [{ x: 1010, y: 1990 }],
   tracks: [track()],
   reference: [{ id: "A1", x: 1000, y: 2000 }],
+  metrics: {
+    trackRmseM: 109.4, coastingRmseM: null, rawRmseM: 166.2,
+    trackedFraction: 0.98, falseConfirmedTracks: 0, idSwitches: 0,
+  },
   ...over,
 });
 
