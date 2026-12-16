@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef } from "react";
 import { connect, type Connection } from "./connection";
-import type { ClientMessage } from "./protocol";
-import { initialState, reducer } from "./reducer";
+import type { ClientMessage, ServerMessage } from "./protocol";
+import { openRecording } from "./recorded";
+import { initialState, reducer, type LinkState } from "./reducer";
+
+/** True in the shareable build, which plays a saved run and needs no server. */
+export const RECORDED = import.meta.env.VITE_RECORDED === "1";
 
 const SESSION_KEY = "radar-session";
 
@@ -24,12 +28,13 @@ export function useConsole() {
   const connection = useRef<Connection>(null);
 
   useEffect(() => {
-    const current = connect({
-      url: streamUrl,
-      onMessage: (message) => dispatch({ type: "message", message, at: Date.now() }),
-      onLink: (link) => dispatch({ type: "link", link }),
-      onReplaced: newSession,
-    });
+    const callbacks = {
+      onMessage: (message: ServerMessage) => dispatch({ type: "message", message, at: Date.now() }),
+      onLink: (link: LinkState) => dispatch({ type: "link", link }),
+    };
+    const current = RECORDED
+      ? openRecording(`${import.meta.env.BASE_URL}recorded-run.json`, callbacks)
+      : connect({ ...callbacks, url: streamUrl, onReplaced: newSession });
     connection.current = current;
     return () => current.close();
   }, []);

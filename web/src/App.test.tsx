@@ -88,3 +88,11 @@ test("shows no average until there is one", () => {
   server((o) => o.onMessage(snapshot({ frames: [frame(0, { metrics })] })));
   expect(screen.queryByText(/average error/i)).not.toBeInTheDocument();
 });
+
+test("credits the flight data only when it is shown", () => {
+  server((o) => o.onMessage(snapshot()));
+  expect(screen.queryByRole("link", { name: "adsb.lol" })).not.toBeInTheDocument();
+  server((o) => o.onMessage(snapshot({ source: "recorded" })));
+  expect(screen.getByRole("link", { name: "adsb.lol" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "ODbL 1.0" })).toBeVisible();
+});

@@ -86,3 +86,14 @@ test("choosing a scenario starts it with the same seed", async () => {
   await user.selectOptions(screen.getByLabelText("Scenario"), "crossing");
   expect(onSend).toHaveBeenCalledWith({ type: "start", scenario: "crossing", seed: 7 });
 });
+
+test("a recorded run explains why the faults are fixed but can still be played", () => {
+  render(
+    <Controls run={snapshot()} disabled={false} recorded onSend={vi.fn()} layers={layers} onLayers={vi.fn()} />,
+  );
+  for (const name of [/noise/i, /missed detections/i, /false detections/i, "Scenario"]) {
+    expect(screen.getByLabelText(name)).toBeDisabled();
+  }
+  expect(screen.getByText("Recorded run: faults were set when it was recorded")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Pause" })).toBeEnabled();
+});

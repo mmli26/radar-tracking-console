@@ -23,13 +23,23 @@ const SCENARIO_LABELS: Record<string, string> = {
 interface Props {
   run: RunInfo;
   disabled: boolean;
+  /** Playing a saved run, so its faults and scenario cannot change. */
+  recorded?: boolean;
   onSend(message: ClientMessage): void;
   layers: Layers;
   onLayers(layers: Layers): void;
 }
 
-export function Controls({ run, disabled, onSend, layers, onLayers }: Props) {
+export function Controls({
+  run,
+  disabled,
+  recorded = false,
+  onSend,
+  layers,
+  onLayers,
+}: Props) {
   const { settings } = run;
+  const fixed = disabled || recorded;
 
   const change = (part: Partial<Settings>) => onSend({ type: "settings", ...settings, ...part });
 
@@ -45,7 +55,7 @@ export function Controls({ run, disabled, onSend, layers, onLayers }: Props) {
           max={5}
           step={0.5}
           unit="x"
-          disabled={disabled}
+          disabled={fixed}
           onChange={(scale) =>
             change({
               rangeSigmaM: round(BASE_RANGE_SIGMA_M * scale),
@@ -60,7 +70,7 @@ export function Controls({ run, disabled, onSend, layers, onLayers }: Props) {
           max={100}
           step={5}
           unit="%"
-          disabled={disabled}
+          disabled={fixed}
           onChange={(percent) => change({ detectionProbability: round(1 - percent / 100) })}
         />
         <Slider
@@ -70,13 +80,14 @@ export function Controls({ run, disabled, onSend, layers, onLayers }: Props) {
           max={20}
           step={1}
           unit=""
-          disabled={disabled}
+          disabled={fixed}
           onChange={(clutterPerScan) => change({ clutterPerScan })}
         />
         <p className="hint">
           Noise now: {settings.rangeSigmaM} m in range, {settings.bearingSigmaDeg}° in bearing.
-          False detections are per scan. Changes apply on the next scan.
+          False detections are per scan.{!recorded && " Changes apply on the next scan."}
         </p>
+        {recorded && <p className="hint">Recorded run: faults were set when it was recorded</p>}
       </fieldset>
 
       <fieldset>
@@ -85,7 +96,7 @@ export function Controls({ run, disabled, onSend, layers, onLayers }: Props) {
           Scenario
           <select
             value={run.scenario}
-            disabled={disabled}
+            disabled={fixed}
             onChange={(e) => onSend({ type: "start", scenario: e.target.value, seed: run.seed })}
           >
             {run.scenarios.map((name) => (

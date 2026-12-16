@@ -9,7 +9,7 @@ import { ZoomView } from "./components/ZoomView";
 import type { Metrics } from "./protocol";
 import type { ConsoleState } from "./reducer";
 import { followedTrack } from "./scopeGeometry";
-import { useConsole } from "./useConsole";
+import { RECORDED, useConsole } from "./useConsole";
 
 const SOURCE_LABEL = {
   synthetic: "Simulated radar, synthetic paths",
@@ -47,12 +47,13 @@ export default function App() {
             <Controls
               run={run}
               disabled={link !== "live"}
+              recorded={RECORDED}
               onSend={send}
               layers={layers}
               onLayers={setLayers}
             />
           ) : (
-            <p className="hint">Waiting for the radar server on port 8000.</p>
+            <p className="hint">{RECORDED ? "Loading the recorded run." : "Waiting for the radar server on port 8000."}</p>
           )}
         </div>
         <div className="side">
@@ -66,6 +67,14 @@ export default function App() {
           {latest && <AverageError metrics={latest.metrics} />}
         </div>
       </div>
+      {run?.source === "recorded" && (
+        <footer className="hint">
+          Flight paths contain information from{" "}
+          <a href="https://www.adsb.lol/docs/open-data/historical/">adsb.lol</a>, made available
+          under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Aircraft
+          identities are removed.
+        </footer>
+      )}
     </main>
   );
 }
@@ -75,7 +84,7 @@ function statusText({ link, run, frames }: ConsoleState): string {
   if (link === "stale") return "Reconnecting";
   if (run?.ended) return "Run ended. Restart to play it again.";
   const scan = frames.at(-1);
-  const state = run?.paused ? "Paused" : "Connected";
+  const state = run?.paused ? "Paused" : RECORDED ? "Recorded run" : "Connected";
   return scan ? `${state}, scan ${scan.scan} (${scan.t} s)` : state;
 }
 

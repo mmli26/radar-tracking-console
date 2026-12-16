@@ -78,6 +78,7 @@ select {
   border: 1px solid #4a6269;
   border-radius: 4px;
 }
+a { color: inherit; }
 .row { display: flex; align-items: center; gap: 12px; }
 .row label { display: flex; align-items: center; gap: 4px; }
 .layer { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
