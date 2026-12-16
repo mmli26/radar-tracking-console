@@ -4,12 +4,12 @@ from dataclasses import asdict
 
 import numpy as np
 
+from radar.metrics import Metrics
 from radar.scenario import Scenario, synthetic
 from radar.simulator import Detection, RadarSettings, simulate_scan
 from radar.tracker import Track, Tracker
 
 SCAN_PERIOD_S = 4.0
-MATCH_RADIUS_M = 2000.0
 
 
 class Engine:
@@ -18,6 +18,7 @@ class Engine:
         self.seed = seed
         self.settings = settings
         self._tracker = Tracker()
+        self._metrics = Metrics()
         self._scan = 0
         self._changes = [{"scan": 0, "settings": asdict(settings)}]
 
@@ -46,15 +47,19 @@ class Engine:
             for path, position in zip(self.scenario.paths, positions)
             if position is not None
         }
+        detections = [_xy(d) for d in result.detections]
+        origins = [None if o is None else self.scenario.paths[o].id for o in result.origins]
+        errors = self._metrics.add(tracks, reference, origins, detections)
         frame = {
             "type": "frame",
             "scan": self._scan,
             "t": t,
-            "detections": [_detection_json(d) for d in result.detections],
-            "tracks": [_track_json(track, reference) for track in tracks],
+            "detections": [{"x": float(p[0]), "y": float(p[1])} for p in detections],
+            "tracks": [_track_json(track, errors.get(track.id)) for track in tracks],
             "reference": [
                 {"id": id, "x": float(p[0]), "y": float(p[1])} for id, p in reference.items()
             ],
+            "metrics": self._metrics.summary(),
         }
         self._scan += 1
         return frame
@@ -80,19 +85,13 @@ def replay(log: dict) -> list[dict]:
     return frames
 
 
-def _detection_json(d: Detection) -> dict:
-    return {
-        "x": float(d.range_m * np.sin(d.bearing_rad)),
-        "y": float(d.range_m * np.cos(d.bearing_rad)),
-    }
+def _xy(d: Detection) -> np.ndarray:
+    return d.range_m * np.array([np.sin(d.bearing_rad), np.cos(d.bearing_rad)])
 
 
-def _track_json(track: Track, reference: dict[str, np.ndarray]) -> dict:
+def _track_json(track: Track, error_m: float | None) -> dict:
     x, y, vx, vy = (float(v) for v in track.x)
-    error = min((float(np.hypot(*(track.x[:2] - p))) for p in reference.values()), default=None)
-    if error is not None and error > MATCH_RADIUS_M:
-        error = None
     return {
         "id": track.id, "status": track.status,
-        "x": x, "y": y, "vx": vx, "vy": vy, "errorM": error,
+        "x": x, "y": y, "vx": vx, "vy": vy, "errorM": error_m,
     }

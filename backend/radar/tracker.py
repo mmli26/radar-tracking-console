@@ -15,6 +15,11 @@ CONFIRM_HITS = 3
 CONFIRM_WINDOW = 5
 DELETE_MISSES = 5
 
+# Process noise (m^2/s^3): how strongly the filter expects aircraft to maneuver. Over a 4 s
+# scan this allows a velocity change of about 9 m/s. Lower values are smoother on straight
+# paths but lose turning aircraft. Chosen on synthetic scenarios, seeds 100-119.
+MANEUVER_Q = 20.0
+
 Measurement = tuple[np.ndarray, np.ndarray]
 
 
@@ -29,7 +34,7 @@ class Track:
 
 
 class Tracker:
-    def __init__(self, q: float = 1.0):
+    def __init__(self, q: float = MANEUVER_Q):
         self._q = q
         self._tracks: list[Track] = []
         self._next_id = 1
