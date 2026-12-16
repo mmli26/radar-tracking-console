@@ -77,3 +77,10 @@ def test_works_with_no_noise():
     settings = RadarSettings(range_sigma_m=0, bearing_sigma_deg=0)
     for frame in run_all(Engine(synthetic("straight"), 1, settings)):
         json.dumps(frame, allow_nan=False)
+
+
+def test_replay_keeps_the_maneuver_setting():
+    engine = Engine(synthetic("turning"), 1, RadarSettings(), maneuver_q=5.0)
+    frames = run_all(engine)
+    assert replay(json.loads(json.dumps(engine.run_log()))) == frames
+    assert frames != run_all(Engine(synthetic("turning"), 1, RadarSettings()))

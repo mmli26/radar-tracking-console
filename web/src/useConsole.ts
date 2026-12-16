@@ -3,23 +3,14 @@ import { connect, type Connection } from "./connection";
 import type { ClientMessage, ServerMessage } from "./protocol";
 import { openRecording } from "./recorded";
 import { initialState, reducer, type LinkState } from "./reducer";
+import { currentSession, replaceSession } from "./session";
 
 /** True in the shareable build, which plays a saved run and needs no server. */
 export const RECORDED = import.meta.env.VITE_RECORDED === "1";
 
-const SESSION_KEY = "radar-session";
-
-// sessionStorage belongs to one tab and survives a reload, so each tab has its own run.
-function newSession(): string {
-  const id = crypto.randomUUID();
-  sessionStorage.setItem(SESSION_KEY, id);
-  return id;
-}
-
 function streamUrl(): string {
-  const session = sessionStorage.getItem(SESSION_KEY) ?? newSession();
   const scheme = location.protocol === "https:" ? "wss" : "ws";
-  return `${scheme}://${location.host}/ws?session=${session}`;
+  return `${scheme}://${location.host}/ws?session=${currentSession()}`;
 }
 
 /** The live console state, plus ways to change it. */
@@ -34,7 +25,7 @@ export function useConsole() {
     };
     const current = RECORDED
       ? openRecording(`${import.meta.env.BASE_URL}recorded-run.json`, callbacks)
-      : connect({ ...callbacks, url: streamUrl, onReplaced: newSession });
+      : connect({ ...callbacks, url: streamUrl, onReplaced: replaceSession });
     connection.current = current;
     return () => current.close();
   }, []);

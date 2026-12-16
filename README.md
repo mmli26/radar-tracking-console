@@ -11,7 +11,7 @@ are illustrative.
 
 ## Run it
 
-Needs Python 3.12+ and Node 22.12+.
+Needs Python 3.12+ and Node 22.22.2+, 24.15+ or 26+.
 
 ```bash
 python3.12 -m venv .venv && .venv/bin/pip install -e 'backend[dev]'
@@ -66,7 +66,7 @@ from the reference path.
 | 30% missed detections | 161 m | 206 m | 95.6% | 1.90 |
 | 3x noise, 30% missed, 5 clutter per scan | 420 m | 618 m | 95.1% | 2.20 |
 
-Track error covers confirmed tracks with a fresh detection. While coasting, error is higher
+Track error covers confirmed tracks with a fresh detection, within 2 km of an aircraft. While coasting, error is higher
 (273 m at default settings). All scenarios, spreads and definitions are in
 [results/results.md](results/results.md), made by:
 
@@ -74,10 +74,18 @@ Track error covers confirmed tracks with a fresh detection. While coasting, erro
 .venv/bin/python backend/scripts/run_results.py
 ```
 
-**What tuning showed.** The filter first assumed nearly straight flight. That was smoothest
-on straight paths, but real airliners turn at around 5 m/s², and it lost about 10 tracks per run
-in the busy scenario. Allowing for harder maneuvers cut that to 0.3. The value was chosen on other
-hours of the day, not on the flights reported above.
+**What tuning showed.** The filter has one setting for how hard it expects aircraft to turn.
+Raising it costs accuracy on straight paths but keeps hold of turning aircraft:
+
+| Setting | `straight` track error | `recorded_busy` ID switches per run |
+|---|---|---|
+| 1 (first version) | 85 m | 38.15 |
+| 20 (tuned on synthetic paths) | 109 m | 9.95 |
+| 80 (shipped) | 121 m | 0.30 |
+
+The synthetic turn was gentler than real ones, so 20 looked fine until it met recorded flights.
+The switches in `recorded_busy` and `recorded_few` prompted the last change. The value 80 was then
+chosen on [flights from four other hours](results/tuning.md), not on the scenarios reported here.
 
 ## Limitations
 
@@ -98,4 +106,4 @@ cd web && VITE_RECORDED=1 npx vite build --outDir dist-recorded
 
 Flight paths contain information from [adsb.lol](https://www.adsb.lol/docs/open-data/historical/),
 made available under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Aircraft
-identities are removed. See [backend/scenarios/LICENSE.md](backend/scenarios/LICENSE.md).
+IDs, registrations and callsigns are removed. See [backend/scenarios/LICENSE.md](backend/scenarios/LICENSE.md).

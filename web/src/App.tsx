@@ -81,7 +81,7 @@ export default function App() {
 
 function statusText({ link, run, frames }: ConsoleState): string {
   if (link === "connecting") return "Connecting";
-  if (link === "stale") return "Reconnecting";
+  if (link === "lost" || link === "stale") return "Reconnecting";
   if (run?.ended) return "Run ended. Restart to play it again.";
   const scan = frames.at(-1);
   const state = run?.paused ? "Paused" : RECORDED ? "Recorded run" : "Connected";

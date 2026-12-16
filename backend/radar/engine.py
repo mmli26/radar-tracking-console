@@ -7,17 +7,24 @@ import numpy as np
 from radar.metrics import Metrics
 from radar.scenario import Scenario, get_scenario
 from radar.simulator import Detection, RadarSettings, simulate_scan
-from radar.tracker import Track, Tracker
+from radar.tracker import MANEUVER_Q, Track, Tracker
 
 SCAN_PERIOD_S = 4.0
 
 
 class Engine:
-    def __init__(self, scenario: Scenario, seed: int, settings: RadarSettings):
+    def __init__(
+        self,
+        scenario: Scenario,
+        seed: int,
+        settings: RadarSettings,
+        maneuver_q: float = MANEUVER_Q,
+    ):
         self.scenario = scenario
         self.seed = seed
         self.settings = settings
-        self._tracker = Tracker()
+        self._maneuver_q = maneuver_q
+        self._tracker = Tracker(maneuver_q)
         self._metrics = Metrics()
         self._scan = 0
         self._changes = [{"scan": 0, "settings": asdict(settings)}]
@@ -69,6 +76,7 @@ class Engine:
         return {
             "scenario": self.scenario.name,
             "seed": self.seed,
+            "maneuverQ": self._maneuver_q,
             "scans": self._scan,
             "changes": [dict(change) for change in self._changes],
         }
@@ -76,7 +84,7 @@ class Engine:
 
 def replay(log: dict) -> list[dict]:
     changes = {c["scan"]: RadarSettings(**c["settings"]) for c in log["changes"]}
-    engine = Engine(get_scenario(log["scenario"]), log["seed"], changes[0])
+    engine = Engine(get_scenario(log["scenario"]), log["seed"], changes[0], log["maneuverQ"])
     frames = []
     for scan in range(log["scans"]):
         if scan in changes:

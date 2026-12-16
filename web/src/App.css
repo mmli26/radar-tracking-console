@@ -40,7 +40,7 @@ header p { margin: 0; }
 .zoom { margin: 0 0 16px; }
 .zoom canvas { display: block; width: 100%; max-width: 300px; }
 .zoom figcaption { margin-top: 6px; color: var(--quiet); font-size: 13px; }
-.stale canvas { opacity: 0.35; }
+.stale :is(canvas, .tracks, .error-plot, .average) { opacity: 0.35; }
 
 .tracks { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tracks th { font-size: 12px; font-weight: 400; color: var(--quiet); }

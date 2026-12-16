@@ -60,6 +60,7 @@ export function connect(options: ConnectionOptions): Connection {
     socket.onclose = null;
     socket.close();
     socket = null;
+    if (link === "live") setLink("lost");
     const delay = RETRY_DELAYS_MS[Math.min(failures, RETRY_DELAYS_MS.length - 1)];
     failures += 1;
     retryTimer = setTimeout(open, delay);

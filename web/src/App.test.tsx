@@ -96,3 +96,15 @@ test("credits the flight data only when it is shown", () => {
   expect(screen.getByRole("link", { name: "adsb.lol" })).toBeVisible();
   expect(screen.getByRole("link", { name: "ODbL 1.0" })).toBeVisible();
 });
+
+test("controls lock as soon as the connection is lost", () => {
+  server((o) => {
+    o.onMessage(snapshot());
+    o.onLink("live");
+  });
+  expect(screen.getByLabelText(/noise/i)).toBeEnabled();
+  server((o) => o.onLink("lost"));
+  expect(screen.getByLabelText(/noise/i)).toBeDisabled();
+  expect(screen.getByText("Reconnecting")).toBeVisible();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});

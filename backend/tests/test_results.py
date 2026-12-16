@@ -3,7 +3,7 @@ import json
 import pytest
 
 from radar.simulator import RadarSettings
-from scripts.run_results import run_grid, to_markdown
+from scripts.run_results import run_grid, run_sweep, to_markdown
 
 SETTINGS = {"default": RadarSettings(), "30% missed": RadarSettings(detection_probability=0.7)}
 
@@ -38,6 +38,13 @@ def test_mean_and_spread_come_from_the_runs(rows):
 
 
 def test_markdown_has_a_line_per_row(rows):
-    text = to_markdown(rows)
-    assert text.count("\n| straight |") == 2
+    text = to_markdown(rows, run_sweep(["straight"], range(2), (1.0, 80.0)))
+    assert text.count("\n| straight |") == 4  # two settings, two sweep values
     assert "simulated radar" in text.lower()
+    assert "2 km" in text
+
+
+def test_sweep_compares_maneuver_settings():
+    sweep = run_sweep(["turning"], range(5), (1.0, 80.0))
+    assert [(r["scenario"], r["maneuverQ"]) for r in sweep] == [("turning", 1.0), ("turning", 80.0)]
+    assert sweep[0]["idSwitches"]["mean"] > sweep[1]["idSwitches"]["mean"]

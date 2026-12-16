@@ -148,3 +148,13 @@ test("close stops retries", () => {
   vi.advanceTimersByTime(60_000);
   expect(FakeSocket.all).toHaveLength(1);
 });
+
+test("reports a closed socket at once, before the data counts as stale", () => {
+  goLive();
+  FakeSocket.last.drop();
+  expect(onLink).toHaveBeenLastCalledWith("lost");
+  vi.advanceTimersByTime(1000);
+  goLive();
+  expect(onLink).toHaveBeenLastCalledWith("live");
+  expect(onLink).not.toHaveBeenCalledWith("stale");
+});

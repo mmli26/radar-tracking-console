@@ -32,9 +32,35 @@ paths; the rest are synthetic. Each value is the mean ± standard deviation over
 | recorded_few | 5 clutter | 135 ± 7 | 183 ± 8 | 228 ± 42 | 97.3 ± 0.5% | 0.15 ± 0.37 | 0.05 ± 0.22 |
 | recorded_few | all three | 367 ± 22 | 550 ± 25 | 519 ± 40 | 95.3 ± 1.7% | 0.50 ± 1.00 | 0.50 ± 0.69 |
 
-- **Track error** is the RMS distance from the reference path while a track is confirmed
-  and has a fresh detection. Scans without one are in **coasting error**.
-- **Raw error** is the same measure for the detections themselves.
-- **False tracks** and **ID switches** are counts per run.
+Each scan, aircraft and established (confirmed or coasting) tracks are paired one to one
+within 2 km. Pairs from the previous scan are kept while they still fit.
+
+- **Track error** is the RMS distance from the reference path, over paired tracks with a
+  fresh detection. Paired tracks without one are in **coasting error**.
+- **Raw error** is the same measure for the detections themselves, without clutter.
+- **Time tracked** is the share of aircraft-scans that have a paired track. A track more
+  than 2 km off counts as not tracking, and is left out of the error columns.
+- **False tracks** is how many established tracks never matched an aircraft, per run.
+- **ID switches** is how often an aircraft's track changed number, per run.
+
+## Maneuver setting
+
+The filter's process noise (`MANEUVER_Q`) sets how hard it expects aircraft to turn.
+Default radar settings, same seeds.
+
+| Scenario | Setting | Track error, m | ID switches |
+|---|---|---|---|
+| straight | 1 | 85 ± 12 | 0.00 ± 0.00 |
+| straight | 20 | 109 ± 13 | 0.00 ± 0.00 |
+| straight | 80 | 121 ± 13 | 0.00 ± 0.00 |
+| straight | 320 | 133 ± 13 | 0.00 ± 0.00 |
+| turning | 1 | 182 ± 22 | 8.80 ± 0.77 |
+| turning | 20 | 128 ± 14 | 0.00 ± 0.00 |
+| turning | 80 | 120 ± 12 | 0.00 ± 0.00 |
+| turning | 320 | 128 ± 12 | 0.00 ± 0.00 |
+| recorded_busy | 1 | 161 ± 11 | 38.15 ± 1.60 |
+| recorded_busy | 20 | 158 ± 8 | 9.95 ± 2.09 |
+| recorded_busy | 80 | 154 ± 7 | 0.30 ± 0.57 |
+| recorded_busy | 320 | 164 ± 6 | 0.05 ± 0.22 |
 
 Regenerate with `.venv/bin/python backend/scripts/run_results.py`.

@@ -2,7 +2,8 @@ import type { Frame, RunInfo, ServerMessage } from "./protocol";
 
 const FRAMES_KEPT = 100;
 
-export type LinkState = "connecting" | "live" | "stale";
+/** "lost" means the socket has closed but its data is still recent; "stale" means it is old. */
+export type LinkState = "connecting" | "live" | "lost" | "stale";
 
 export interface ConsoleState {
   link: LinkState;

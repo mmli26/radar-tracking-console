@@ -1,4 +1,4 @@
-"""Cut short, anonymous flight scenarios out of an adsb.lol daily archive.
+"""Cut short flight scenarios, without aircraft identities, out of an adsb.lol daily archive.
 
 Run from the backend folder. First collect the airline traces near a site (slow, once):
     python -m scripts.extract_flights nearby ../data/raw/day.tar.a? --out ../data/raw/nearby.json.gz

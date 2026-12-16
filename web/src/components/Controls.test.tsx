@@ -57,7 +57,7 @@ test("run controls are disabled without a live link, but layers still work", asy
   }
   expect(screen.getByLabelText(/noise/i)).toBeDisabled();
   expect(screen.getByRole("radio", { name: "4x" })).toBeDisabled();
-  await user.click(screen.getByRole("checkbox", { name: "True path" }));
+  await user.click(screen.getByRole("checkbox", { name: "Reference path" }));
   expect(onLayers).toHaveBeenCalledWith({ ...layers, reference: false });
 });
 
@@ -96,4 +96,35 @@ test("a recorded run explains why the faults are fixed but can still be played",
   }
   expect(screen.getByText("Recorded run: faults were set when it was recorded")).toBeVisible();
   expect(screen.getByRole("button", { name: "Pause" })).toBeEnabled();
+});
+
+test("quick changes to two sliders are both kept", () => {
+  const { onSend } = setup();
+  fireEvent.change(screen.getByLabelText(/noise/i), { target: { value: "4" } });
+  fireEvent.change(screen.getByLabelText(/missed detections/i), { target: { value: "30" } });
+  expect(onSend.mock.lastCall![0]).toMatchObject({ rangeSigmaM: 200, detectionProbability: 0.7 });
+});
+
+test("a change lost with the connection does not stay on the slider", () => {
+  const view = (disabled: boolean) => (
+    <Controls run={snapshot()} disabled={disabled} onSend={vi.fn()} layers={layers} onLayers={vi.fn()} />
+  );
+  const { rerender } = render(view(false));
+  fireEvent.change(screen.getByLabelText(/noise/i), { target: { value: "3" } });
+  rerender(view(true));
+  expect(screen.getByLabelText(/noise/i)).toHaveValue("1");
+  rerender(view(false));
+  expect(screen.getByLabelText(/noise/i)).toHaveValue("1");
+});
+
+test("sliders follow the server once it has confirmed a change", () => {
+  const settings = { ...snapshot().settings, rangeSigmaM: 150, bearingSigmaDeg: 0.9 };
+  const view = (run: RunInfo) => (
+    <Controls run={run} disabled={false} onSend={vi.fn()} layers={layers} onLayers={vi.fn()} />
+  );
+  const { rerender } = render(view(snapshot()));
+  fireEvent.change(screen.getByLabelText(/noise/i), { target: { value: "3" } });
+  rerender(view(snapshot({ settings })));
+  rerender(view(snapshot()));
+  expect(screen.getByLabelText(/noise/i)).toHaveValue("1");
 });

@@ -9,7 +9,7 @@ const BASE_BEARING_SIGMA_DEG = 0.3;
 const LAYER_LABELS: [keyof Layers, string][] = [
   ["raw", "Raw detections"],
   ["tracks", "Tracks"],
-  ["reference", "True path"],
+  ["reference", "Reference path"],
 ];
 
 const SCENARIO_LABELS: Record<string, string> = {
@@ -38,18 +38,24 @@ export function Controls({
   layers,
   onLayers,
 }: Props) {
-  const { settings } = run;
+  // What the user last asked for, until the server confirms it. Sliders show this so that they
+  // follow the pointer, and later changes build on it so that quick ones do not undo each other.
+  const [requested, setRequested] = useState<Settings | null>(null);
+  if (requested && (disabled || sameSettings(requested, run.settings))) setRequested(null);
+  const settings = requested ?? run.settings;
   const fixed = disabled || recorded;
 
-  const change = (part: Partial<Settings>) => onSend({ type: "settings", ...settings, ...part });
+  function change(part: Partial<Settings>) {
+    const next = { ...settings, ...part };
+    setRequested(next);
+    onSend({ type: "settings", ...next });
+  }
 
   return (
     <section className="controls" aria-label="Controls">
       <fieldset>
         <legend>Radar faults</legend>
-        {/* The keys reset sliders to the server's values whenever the link comes or goes. */}
         <Slider
-          key={`noise ${disabled}`}
           label="Noise"
           value={round(settings.rangeSigmaM / BASE_RANGE_SIGMA_M)}
           max={5}
@@ -64,7 +70,6 @@ export function Controls({
           }
         />
         <Slider
-          key={`missed ${disabled}`}
           label="Missed detections"
           value={round(100 * (1 - settings.detectionProbability))}
           max={100}
@@ -74,7 +79,6 @@ export function Controls({
           onChange={(percent) => change({ detectionProbability: round(1 - percent / 100) })}
         />
         <Slider
-          key={`false ${disabled}`}
           label="False detections"
           value={settings.clutterPerScan}
           max={20}
@@ -84,7 +88,7 @@ export function Controls({
           onChange={(clutterPerScan) => change({ clutterPerScan })}
         />
         <p className="hint">
-          Noise now: {settings.rangeSigmaM} m in range, {settings.bearingSigmaDeg}° in bearing.
+          Noise now: {run.settings.rangeSigmaM} m in range, {run.settings.bearingSigmaDeg}° in bearing.
           False detections are per scan.{!recorded && " Changes apply on the next scan."}
         </p>
         {recorded && <p className="hint">Recorded run: faults were set when it was recorded</p>}
@@ -158,10 +162,7 @@ interface SliderProps {
   onChange(value: number): void;
 }
 
-/** Follows the pointer at once instead of waiting for the server to confirm. */
 function Slider({ label, value, max, step, unit, disabled, onChange }: SliderProps) {
-  const [draft, setDraft] = useState<number | null>(null);
-  const shown = draft ?? value;
   return (
     <label className="slider">
       <span>{label}</span>
@@ -170,20 +171,22 @@ function Slider({ label, value, max, step, unit, disabled, onChange }: SliderPro
         min={0}
         max={max}
         step={step}
-        value={shown}
+        value={value}
         disabled={disabled}
-        onChange={(e) => {
-          const next = Number(e.target.value);
-          setDraft(next);
-          onChange(next);
-        }}
+        onChange={(e) => onChange(Number(e.target.value))}
       />
       <output>
-        {shown}
+        {value}
         {unit}
       </output>
     </label>
   );
 }
+
+const sameSettings = (a: Settings, b: Settings) =>
+  a.rangeSigmaM === b.rangeSigmaM &&
+  a.bearingSigmaDeg === b.bearingSigmaDeg &&
+  a.detectionProbability === b.detectionProbability &&
+  a.clutterPerScan === b.clutterPerScan;
 
 const round = (value: number) => Math.round(value * 1000) / 1000;

@@ -1,0 +1,350 @@
+[
+ {
+  "scenario": "straight",
+  "maneuverQ": 1.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 85.253,
+   "sd": 12.185
+  },
+  "coastingRmseM": {
+   "mean": 113.153,
+   "sd": 40.163
+  },
+  "rawRmseM": {
+   "mean": 166.198,
+   "sd": 11.942
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "straight",
+  "maneuverQ": 20.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 109.322,
+   "sd": 12.889
+  },
+  "coastingRmseM": {
+   "mean": 156.799,
+   "sd": 46.349
+  },
+  "rawRmseM": {
+   "mean": 166.198,
+   "sd": 11.942
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "straight",
+  "maneuverQ": 80.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 121.199,
+   "sd": 13.109
+  },
+  "coastingRmseM": {
+   "mean": 191.6,
+   "sd": 53.454
+  },
+  "rawRmseM": {
+   "mean": 166.198,
+   "sd": 11.942
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "straight",
+  "maneuverQ": 320.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 133.3,
+   "sd": 12.607
+  },
+  "coastingRmseM": {
+   "mean": 236.512,
+   "sd": 70.283
+  },
+  "rawRmseM": {
+   "mean": 166.198,
+   "sd": 11.942
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "turning",
+  "maneuverQ": 1.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 182.079,
+   "sd": 22.163
+  },
+  "coastingRmseM": {
+   "mean": 645.413,
+   "sd": 30.77
+  },
+  "rawRmseM": {
+   "mean": 158.162,
+   "sd": 13.386
+  },
+  "trackedFraction": {
+   "mean": 0.973,
+   "sd": 0.009
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.2,
+   "sd": 0.41
+  },
+  "idSwitches": {
+   "mean": 8.8,
+   "sd": 0.768
+  }
+ },
+ {
+  "scenario": "turning",
+  "maneuverQ": 20.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 128.117,
+   "sd": 14.205
+  },
+  "coastingRmseM": {
+   "mean": 222.668,
+   "sd": 63.827
+  },
+  "rawRmseM": {
+   "mean": 158.162,
+   "sd": 13.386
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "turning",
+  "maneuverQ": 80.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 120.002,
+   "sd": 12.458
+  },
+  "coastingRmseM": {
+   "mean": 191.485,
+   "sd": 44.292
+  },
+  "rawRmseM": {
+   "mean": 158.162,
+   "sd": 13.386
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "turning",
+  "maneuverQ": 320.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 127.682,
+   "sd": 12.269
+  },
+  "coastingRmseM": {
+   "mean": 221.915,
+   "sd": 64.622
+  },
+  "rawRmseM": {
+   "mean": 158.162,
+   "sd": 13.386
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "maneuverQ": 1.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 160.799,
+   "sd": 10.741
+  },
+  "coastingRmseM": {
+   "mean": 699.993,
+   "sd": 21.081
+  },
+  "rawRmseM": {
+   "mean": 204.872,
+   "sd": 6.354
+  },
+  "trackedFraction": {
+   "mean": 0.974,
+   "sd": 0.003
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.15,
+   "sd": 0.366
+  },
+  "idSwitches": {
+   "mean": 38.15,
+   "sd": 1.599
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "maneuverQ": 20.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 158.303,
+   "sd": 8.479
+  },
+  "coastingRmseM": {
+   "mean": 559.314,
+   "sd": 57.091
+  },
+  "rawRmseM": {
+   "mean": 204.872,
+   "sd": 6.354
+  },
+  "trackedFraction": {
+   "mean": 0.975,
+   "sd": 0.003
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 9.95,
+   "sd": 2.089
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "maneuverQ": 80.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 153.586,
+   "sd": 6.818
+  },
+  "coastingRmseM": {
+   "mean": 272.661,
+   "sd": 55.95
+  },
+  "rawRmseM": {
+   "mean": 204.872,
+   "sd": 6.354
+  },
+  "trackedFraction": {
+   "mean": 0.976,
+   "sd": 0.002
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.3,
+   "sd": 0.571
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "maneuverQ": 320.0,
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 164.124,
+   "sd": 6.49
+  },
+  "coastingRmseM": {
+   "mean": 276.774,
+   "sd": 23.463
+  },
+  "rawRmseM": {
+   "mean": 204.872,
+   "sd": 6.354
+  },
+  "trackedFraction": {
+   "mean": 0.976,
+   "sd": 0.002
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.05,
+   "sd": 0.224
+  }
+ }
+]
