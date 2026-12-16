@@ -41,7 +41,20 @@ export default function App() {
       )}
 
       <div className="panes">
-        <Scope frames={frames} selectedId={state.selectedId} layers={layers} onSelect={select} />
+        <div>
+          <Scope frames={frames} selectedId={state.selectedId} layers={layers} onSelect={select} />
+          {run ? (
+            <Controls
+              run={run}
+              disabled={link !== "live"}
+              onSend={send}
+              layers={layers}
+              onLayers={setLayers}
+            />
+          ) : (
+            <p className="hint">Waiting for the radar server on port 8000.</p>
+          )}
+        </div>
         <div className="side">
           <ZoomView frames={frames} selectedId={state.selectedId} layers={layers} />
           <TrackTable
@@ -53,17 +66,6 @@ export default function App() {
           {latest && <AverageError metrics={latest.metrics} />}
         </div>
       </div>
-      {run ? (
-        <Controls
-          run={run}
-          disabled={link !== "live"}
-          onSend={send}
-          layers={layers}
-          onLayers={setLayers}
-        />
-      ) : (
-        <p className="hint">Waiting for the radar server on port 8000.</p>
-      )}
     </main>
   );
 }
