@@ -1,0 +1,727 @@
+[
+ {
+  "scenario": "straight",
+  "settings": "default",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 121.199,
+   "sd": 13.109
+  },
+  "coastingRmseM": {
+   "mean": 191.6,
+   "sd": 53.454
+  },
+  "rawRmseM": {
+   "mean": 166.198,
+   "sd": 11.942
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "straight",
+  "settings": "noise x3",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 306.171,
+   "sd": 37.172
+  },
+  "coastingRmseM": {
+   "mean": 420.974,
+   "sd": 114.134
+  },
+  "rawRmseM": {
+   "mean": 498.586,
+   "sd": 35.89
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "straight",
+  "settings": "30% missed",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 126.998,
+   "sd": 12.567
+  },
+  "coastingRmseM": {
+   "mean": 206.994,
+   "sd": 36.852
+  },
+  "rawRmseM": {
+   "mean": 164.418,
+   "sd": 13.983
+  },
+  "trackedFraction": {
+   "mean": 0.961,
+   "sd": 0.021
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.05,
+   "sd": 0.224
+  }
+ },
+ {
+  "scenario": "straight",
+  "settings": "5 clutter",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 121.36,
+   "sd": 13.004
+  },
+  "coastingRmseM": {
+   "mean": 195.579,
+   "sd": 52.194
+  },
+  "rawRmseM": {
+   "mean": 166.198,
+   "sd": 11.942
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.05,
+   "sd": 0.224
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "straight",
+  "settings": "all three",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 325.785,
+   "sd": 33.164
+  },
+  "coastingRmseM": {
+   "mean": 436.459,
+   "sd": 67.386
+  },
+  "rawRmseM": {
+   "mean": 493.248,
+   "sd": 41.987
+  },
+  "trackedFraction": {
+   "mean": 0.961,
+   "sd": 0.021
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.45,
+   "sd": 0.605
+  },
+  "idSwitches": {
+   "mean": 0.05,
+   "sd": 0.224
+  }
+ },
+ {
+  "scenario": "crossing",
+  "settings": "default",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 102.589,
+   "sd": 6.639
+  },
+  "coastingRmseM": {
+   "mean": 166.267,
+   "sd": 26.665
+  },
+  "rawRmseM": {
+   "mean": 137.867,
+   "sd": 6.676
+  },
+  "trackedFraction": {
+   "mean": 0.977,
+   "sd": 0.004
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "crossing",
+  "settings": "noise x3",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 261.271,
+   "sd": 22.203
+  },
+  "coastingRmseM": {
+   "mean": 367.525,
+   "sd": 70.902
+  },
+  "rawRmseM": {
+   "mean": 413.575,
+   "sd": 20.051
+  },
+  "trackedFraction": {
+   "mean": 0.977,
+   "sd": 0.004
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "crossing",
+  "settings": "30% missed",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 106.338,
+   "sd": 7.354
+  },
+  "coastingRmseM": {
+   "mean": 179.895,
+   "sd": 26.184
+  },
+  "rawRmseM": {
+   "mean": 138.016,
+   "sd": 10.605
+  },
+  "trackedFraction": {
+   "mean": 0.962,
+   "sd": 0.019
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.1,
+   "sd": 0.308
+  }
+ },
+ {
+  "scenario": "crossing",
+  "settings": "5 clutter",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 102.589,
+   "sd": 6.639
+  },
+  "coastingRmseM": {
+   "mean": 166.267,
+   "sd": 26.665
+  },
+  "rawRmseM": {
+   "mean": 137.867,
+   "sd": 6.676
+  },
+  "trackedFraction": {
+   "mean": 0.977,
+   "sd": 0.004
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.05,
+   "sd": 0.224
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "crossing",
+  "settings": "all three",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 274.528,
+   "sd": 20.628
+  },
+  "coastingRmseM": {
+   "mean": 380.372,
+   "sd": 50.718
+  },
+  "rawRmseM": {
+   "mean": 414.021,
+   "sd": 31.789
+  },
+  "trackedFraction": {
+   "mean": 0.961,
+   "sd": 0.021
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.6,
+   "sd": 0.598
+  },
+  "idSwitches": {
+   "mean": 0.1,
+   "sd": 0.308
+  }
+ },
+ {
+  "scenario": "turning",
+  "settings": "default",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 120.002,
+   "sd": 12.458
+  },
+  "coastingRmseM": {
+   "mean": 191.485,
+   "sd": 44.292
+  },
+  "rawRmseM": {
+   "mean": 158.162,
+   "sd": 13.386
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "turning",
+  "settings": "noise x3",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 317.789,
+   "sd": 36.613
+  },
+  "coastingRmseM": {
+   "mean": 450.676,
+   "sd": 93.004
+  },
+  "rawRmseM": {
+   "mean": 474.482,
+   "sd": 40.196
+  },
+  "trackedFraction": {
+   "mean": 0.978,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "turning",
+  "settings": "30% missed",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 125.403,
+   "sd": 16.467
+  },
+  "coastingRmseM": {
+   "mean": 230.394,
+   "sd": 45.867
+  },
+  "rawRmseM": {
+   "mean": 155.574,
+   "sd": 15.896
+  },
+  "trackedFraction": {
+   "mean": 0.96,
+   "sd": 0.02
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.1,
+   "sd": 0.308
+  }
+ },
+ {
+  "scenario": "turning",
+  "settings": "5 clutter",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 119.902,
+   "sd": 12.337
+  },
+  "coastingRmseM": {
+   "mean": 191.482,
+   "sd": 44.293
+  },
+  "rawRmseM": {
+   "mean": 158.162,
+   "sd": 13.386
+  },
+  "trackedFraction": {
+   "mean": 0.977,
+   "sd": 0.006
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.05,
+   "sd": 0.224
+  },
+  "idSwitches": {
+   "mean": 0.0,
+   "sd": 0.0
+  }
+ },
+ {
+  "scenario": "turning",
+  "settings": "all three",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 332.68,
+   "sd": 49.272
+  },
+  "coastingRmseM": {
+   "mean": 469.247,
+   "sd": 95.695
+  },
+  "rawRmseM": {
+   "mean": 466.724,
+   "sd": 47.726
+  },
+  "trackedFraction": {
+   "mean": 0.959,
+   "sd": 0.022
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.45,
+   "sd": 0.605
+  },
+  "idSwitches": {
+   "mean": 0.1,
+   "sd": 0.308
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "settings": "default",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 153.586,
+   "sd": 6.818
+  },
+  "coastingRmseM": {
+   "mean": 272.661,
+   "sd": 55.95
+  },
+  "rawRmseM": {
+   "mean": 204.872,
+   "sd": 6.354
+  },
+  "trackedFraction": {
+   "mean": 0.976,
+   "sd": 0.002
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.3,
+   "sd": 0.571
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "settings": "noise x3",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 395.202,
+   "sd": 21.089
+  },
+  "coastingRmseM": {
+   "mean": 555.952,
+   "sd": 50.061
+  },
+  "rawRmseM": {
+   "mean": 614.583,
+   "sd": 19.05
+  },
+  "trackedFraction": {
+   "mean": 0.975,
+   "sd": 0.002
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.35,
+   "sd": 0.745
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "settings": "30% missed",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 161.127,
+   "sd": 7.528
+  },
+  "coastingRmseM": {
+   "mean": 304.017,
+   "sd": 37.162
+  },
+  "rawRmseM": {
+   "mean": 206.113,
+   "sd": 5.434
+  },
+  "trackedFraction": {
+   "mean": 0.956,
+   "sd": 0.012
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 1.9,
+   "sd": 1.41
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "settings": "5 clutter",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 153.658,
+   "sd": 6.826
+  },
+  "coastingRmseM": {
+   "mean": 268.581,
+   "sd": 46.289
+  },
+  "rawRmseM": {
+   "mean": 204.872,
+   "sd": 6.354
+  },
+  "trackedFraction": {
+   "mean": 0.975,
+   "sd": 0.003
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.05,
+   "sd": 0.224
+  },
+  "idSwitches": {
+   "mean": 0.25,
+   "sd": 0.55
+  }
+ },
+ {
+  "scenario": "recorded_busy",
+  "settings": "all three",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 419.521,
+   "sd": 24.42
+  },
+  "coastingRmseM": {
+   "mean": 590.306,
+   "sd": 41.14
+  },
+  "rawRmseM": {
+   "mean": 618.321,
+   "sd": 16.286
+  },
+  "trackedFraction": {
+   "mean": 0.951,
+   "sd": 0.013
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.55,
+   "sd": 0.826
+  },
+  "idSwitches": {
+   "mean": 2.2,
+   "sd": 1.399
+  }
+ },
+ {
+  "scenario": "recorded_few",
+  "settings": "default",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 134.843,
+   "sd": 7.199
+  },
+  "coastingRmseM": {
+   "mean": 228.689,
+   "sd": 41.527
+  },
+  "rawRmseM": {
+   "mean": 182.631,
+   "sd": 7.555
+  },
+  "trackedFraction": {
+   "mean": 0.975,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.05,
+   "sd": 0.224
+  }
+ },
+ {
+  "scenario": "recorded_few",
+  "settings": "noise x3",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 341.002,
+   "sd": 20.478
+  },
+  "coastingRmseM": {
+   "mean": 490.68,
+   "sd": 56.489
+  },
+  "rawRmseM": {
+   "mean": 547.866,
+   "sd": 22.639
+  },
+  "trackedFraction": {
+   "mean": 0.974,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.05,
+   "sd": 0.224
+  }
+ },
+ {
+  "scenario": "recorded_few",
+  "settings": "30% missed",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 141.692,
+   "sd": 6.936
+  },
+  "coastingRmseM": {
+   "mean": 248.354,
+   "sd": 33.466
+  },
+  "rawRmseM": {
+   "mean": 183.257,
+   "sd": 8.392
+  },
+  "trackedFraction": {
+   "mean": 0.958,
+   "sd": 0.016
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.0,
+   "sd": 0.0
+  },
+  "idSwitches": {
+   "mean": 0.35,
+   "sd": 0.587
+  }
+ },
+ {
+  "scenario": "recorded_few",
+  "settings": "5 clutter",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 134.623,
+   "sd": 7.209
+  },
+  "coastingRmseM": {
+   "mean": 228.108,
+   "sd": 41.516
+  },
+  "rawRmseM": {
+   "mean": 182.631,
+   "sd": 7.555
+  },
+  "trackedFraction": {
+   "mean": 0.973,
+   "sd": 0.005
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.15,
+   "sd": 0.366
+  },
+  "idSwitches": {
+   "mean": 0.05,
+   "sd": 0.224
+  }
+ },
+ {
+  "scenario": "recorded_few",
+  "settings": "all three",
+  "seeds": 20,
+  "trackRmseM": {
+   "mean": 367.374,
+   "sd": 21.582
+  },
+  "coastingRmseM": {
+   "mean": 519.256,
+   "sd": 40.12
+  },
+  "rawRmseM": {
+   "mean": 549.749,
+   "sd": 25.158
+  },
+  "trackedFraction": {
+   "mean": 0.953,
+   "sd": 0.017
+  },
+  "falseConfirmedTracks": {
+   "mean": 0.5,
+   "sd": 1.0
+  },
+  "idSwitches": {
+   "mean": 0.5,
+   "sd": 0.688
+  }
+ }
+]
