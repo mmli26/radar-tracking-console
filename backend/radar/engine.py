@@ -5,7 +5,7 @@ from dataclasses import asdict
 import numpy as np
 
 from radar.metrics import Metrics
-from radar.scenario import Scenario, synthetic
+from radar.scenario import Scenario, get_scenario
 from radar.simulator import Detection, RadarSettings, simulate_scan
 from radar.tracker import Track, Tracker
 
@@ -76,7 +76,7 @@ class Engine:
 
 def replay(log: dict) -> list[dict]:
     changes = {c["scan"]: RadarSettings(**c["settings"]) for c in log["changes"]}
-    engine = Engine(synthetic(log["scenario"]), log["seed"], changes[0])
+    engine = Engine(get_scenario(log["scenario"]), log["seed"], changes[0])
     frames = []
     for scan in range(log["scans"]):
         if scan in changes:

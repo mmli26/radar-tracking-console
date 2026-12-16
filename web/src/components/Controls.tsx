@@ -16,6 +16,8 @@ const SCENARIO_LABELS: Record<string, string> = {
   straight: "One aircraft, straight",
   crossing: "Two aircraft, crossing",
   turning: "One aircraft, turning",
+  recorded_few: "Real flights, 4 aircraft",
+  recorded_busy: "Real flights, 10 aircraft",
 };
 
 interface Props {

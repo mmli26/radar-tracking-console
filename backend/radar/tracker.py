@@ -16,9 +16,10 @@ CONFIRM_WINDOW = 5
 DELETE_MISSES = 5
 
 # Process noise (m^2/s^3): how strongly the filter expects aircraft to maneuver. Over a 4 s
-# scan this allows a velocity change of about 9 m/s. Lower values are smoother on straight
-# paths but lose turning aircraft. Chosen on synthetic scenarios, seeds 100-119.
-MANEUVER_Q = 20.0
+# scan this allows a velocity change of about 18 m/s, which matches airliners turning at
+# around 5 m/s^2. Lower values are smoother on straight paths but lose turning aircraft.
+# Chosen on recorded flights from 02, 12, 17 and 20 UTC, which no shipped scenario uses.
+MANEUVER_Q = 80.0
 
 Measurement = tuple[np.ndarray, np.ndarray]
 

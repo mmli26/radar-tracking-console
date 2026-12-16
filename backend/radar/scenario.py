@@ -9,6 +9,7 @@ import numpy as np
 
 SYNTHETIC_DURATION_S = 400.0
 SYNTHETIC_NAMES = ("straight", "crossing", "turning")
+RECORDED_FOLDER = FilePath(__file__).parent.parent / "scenarios"
 
 
 @dataclass(frozen=True, eq=False)
@@ -46,6 +47,18 @@ def synthetic(name: str) -> Scenario:
     else:
         raise ValueError(f"unknown synthetic scenario: {name}")
     return Scenario(name, "synthetic", SYNTHETIC_DURATION_S, paths)
+
+
+def available_scenarios() -> list[str]:
+    return [*SYNTHETIC_NAMES, *sorted(file.stem for file in RECORDED_FOLDER.glob("*.json"))]
+
+
+def get_scenario(name: str) -> Scenario:
+    if name in SYNTHETIC_NAMES:
+        return synthetic(name)
+    if name in available_scenarios():  # also keeps names from reaching other folders
+        return load_scenario(RECORDED_FOLDER / f"{name}.json")
+    raise ValueError(f"unknown scenario: {name}")
 
 
 def load_scenario(file: str | FilePath) -> Scenario:

@@ -3,7 +3,7 @@ import pytest
 
 from radar.engine import Engine
 from radar.metrics import Metrics
-from radar.scenario import Scenario, synthetic
+from radar.scenario import Scenario, get_scenario, synthetic
 from radar.simulator import RadarSettings
 from radar.tracker import Track
 
@@ -101,14 +101,17 @@ def test_clutter_rarely_confirms():
     assert metrics["falseConfirmedTracks"] <= 2
 
 
-@pytest.mark.parametrize("name", ["straight", "crossing", "turning"])
+@pytest.mark.parametrize(
+    "name", ["straight", "crossing", "turning", "recorded_few", "recorded_busy"]
+)
 def test_tracking_beats_raw(name):
-    results = [run(synthetic(name), seed)[1] for seed in range(20)]
+    results = [run(get_scenario(name), seed)[1] for seed in range(20)]
     tracked = np.mean([m["trackRmseM"] for m in results])
     raw = np.mean([m["rawRmseM"] for m in results])
     assert tracked < raw
 
 
-def test_keeps_hold_of_a_turning_aircraft():
-    switches = [run(synthetic("turning"), seed)[1]["idSwitches"] for seed in range(20)]
+@pytest.mark.parametrize("name", ["turning", "recorded_few", "recorded_busy"])
+def test_keeps_hold_of_turning_aircraft(name):
+    switches = [run(get_scenario(name), seed)[1]["idSwitches"] for seed in range(20)]
     assert np.mean(switches) < 0.5

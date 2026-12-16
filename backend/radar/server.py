@@ -12,7 +12,7 @@ import anyio
 from fastapi import FastAPI, Query, WebSocket, WebSocketDisconnect
 
 from radar.engine import Engine
-from radar.scenario import SYNTHETIC_NAMES, synthetic
+from radar.scenario import available_scenarios, get_scenario
 from radar.simulator import RadarSettings
 
 FRAMES_KEPT = 100
@@ -42,7 +42,7 @@ class Session:
         self.start("straight", 1)
 
     def start(self, scenario: str, seed: int) -> None:
-        self.engine = Engine(synthetic(scenario), seed, self.settings)
+        self.engine = Engine(get_scenario(scenario), seed, self.settings)
         self.frames: deque[dict] = deque(maxlen=FRAMES_KEPT)
         self.ended = False
 
@@ -80,7 +80,7 @@ class Session:
             "type": "snapshot",
             "scenario": self.engine.scenario.name,
             "source": self.engine.scenario.source,
-            "scenarios": list(SYNTHETIC_NAMES),
+            "scenarios": available_scenarios(),
             "seed": self.engine.seed,
             "settings": {
                 name: getattr(self.settings, field) for name, (field, _) in SETTING_FIELDS.items()
@@ -219,7 +219,7 @@ def _settings(message: dict) -> RadarSettings:
 
 def _scenario(message: dict) -> str:
     name = message.get("scenario")
-    if name not in SYNTHETIC_NAMES:
+    if name not in available_scenarios():
         raise BadMessage("Unknown scenario")
     return name
 
