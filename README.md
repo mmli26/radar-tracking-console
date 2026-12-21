@@ -107,3 +107,8 @@ cd web && VITE_RECORDED=1 npx vite build --outDir dist-recorded
 Flight paths contain information from [adsb.lol](https://www.adsb.lol/docs/open-data/historical/),
 made available under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Aircraft
 IDs, registrations and callsigns are removed. See [backend/scenarios/LICENSE.md](backend/scenarios/LICENSE.md).
+
+## License
+
+The code is under the [MIT License](LICENSE). The flight data keeps its own license, described
+above.
