@@ -1,5 +1,7 @@
 # Radar Tracking Console
 
+[![Tests](https://github.com/mmli26/radar-tracking-console/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mmli26/radar-tracking-console/actions/workflows/tests.yml)
+
 A live display of a multi-target tracker at work. It replays real airline flight paths,
 simulates what a noisy radar would detect, and shows a Python tracker turning those detections
 into tracks. You can raise the noise, drop detections or add clutter and watch it cope.
